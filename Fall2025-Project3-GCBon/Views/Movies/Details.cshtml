@@ -1,0 +1,97 @@
+﻿@model MovieDetailsViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<h3>Actors in this Movie</h3>
+@if (Model.Actors.Any())
+{
+    <ul>
+        @foreach (var actor in Model.Actors)
+        {
+            <li>@actor.Name</li>
+        }
+    </ul>
+}
+else
+{
+    <p><em>No actors listed for this movie.</em></p>
+}
+
+<!-- AI Reviews Section -->
+<h3>AI Reviews</h3>
+@if (Model.Reviews.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Review</th>
+                <th>Sentiment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Reviews)
+            {
+                <tr>
+                    <td>@r.Review</td>
+                    <td>@r.Sentiment.ToString("0.000")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p><strong>Average Sentiment:</strong> @Model.AverageSentiment.ToString("0.000")</p>
+}
+else
+{
+    <p><em>No reviews available.</em></p>
+}
+
+<div>
+    <h4>Movie</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.Title)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Movie.Title)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.ImdbUrl)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Movie.ImdbUrl)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.Genre)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Movie.Genre)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.Year)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Movie.Year)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.Poster)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Movie.Poster != null)
+            {
+                <img src="@Url.Action("Poster", "Movies", new { Model.Movie.Id })" width="100" height="100" />
+            }
+        </dd>
+    </dl>
+</div>
+
+
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Movie.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
